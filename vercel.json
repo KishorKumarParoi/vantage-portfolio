@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/(images/.*|style\\.css|kishor\\.jpg|og-preview\\.jpg)",
+      "source": "/(fonts/.*|js/.*|images/.*|favicon\\.svg|style\\.css|kishor\\.jpg|og-preview\\.jpg)",
       "headers": [
         {
           "key": "Cache-Control",
