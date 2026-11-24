@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>Kishor Kumar Paroi</title>
+    <title>Kishor Kumar Paroi | Principal AI Systems Architect &amp; Founder (aisoln.biz &bull; KoomAI)</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <meta name="theme-color" content="#090d13">
     <meta name="description" content="AI Systems Architect | (Dev/ML/LLM/AI)Ops | Founder @ Omnichannel AI &amp; KoomAI | FDE(LangGraph, Kubernetes, Kubeflow, GCP, Hybrid RAG&lt;35ms, Agent Mesh, AI Security) | vLLM, Finetune | Data Engineer(Azure, AWS, Databricks, Snowflake) | Rust SIMD">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -42,7 +45,8 @@
 
     <!-- Critical Path Resource Preloading (Instant First Contentful Paint) -->
     <link rel="preload" href="style.css" as="style">
-    <link rel="preload" href="kishor.jpg" as="image" type="image/jpeg">
+    <link rel="preload" href="favicon.svg" as="image" type="image/svg+xml">
+    <link rel="preload" href="kishor.jpg" as="image" type="image/jpeg" fetchpriority="high">
     <link rel="preload" href="images/projects/zomato/01_lakehouse_architecture.jpg" as="image" type="image/jpeg">
     <link rel="preload" href="images/projects/macos/01_desktop_os.jpg" as="image" type="image/jpeg">
     <link rel="preload" href="images/projects/hacker/01_hacker_cockpit.jpg" as="image" type="image/jpeg">
@@ -51,8 +55,11 @@
     <link rel="prefetch" href="resume_single_column.pdf?v=20261111-2" as="fetch">
     <link rel="prefetch" href="resume.pdf?v=20261111-2" as="fetch">
 
-    <!-- Blueprint Pixel-Display + Editorial Serif + Technical Mono Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Cyber Display + Clean Sans + Ligature Mono Typography (Ported from hacker.kishor.tech) -->
+    <link rel="preload" href="fonts/general.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/robert-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/robert-medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- Immediate Anti-Flash Theme Script -->
     <script>
@@ -74,7 +81,13 @@
     <header class="topouter">
       <div class="top">
         <div class="title">
-          <a href="#about" class="site-title-link">Kishor Kumar Paroi</a>
+          <a href="#about" class="site-brand-lockup" aria-label="Kishor Kumar Paroi Home">
+            <img src="favicon.svg" alt="KKP Logo" class="site-logo-mark" width="32" height="32">
+            <span class="site-brand-stack">
+              <span class="site-title-link">Kishor Kumar Paroi</span>
+              <span class="site-title-sub">KKP // AI ARCHITECT</span>
+            </span>
+          </a>
           <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle Dark / Light Theme" title="Switch Theme">
             <span class="theme-icon-dark">🌙 Dark</span>
             <span class="theme-icon-light">☀️ Light</span>
@@ -252,6 +265,21 @@
 
             <!-- Lead Bio Section (Animated Eye-Soothing Executive Dossier) -->
             <section id="about">
+              <div class="hero-identity-banner">
+                <div class="hero-logo-ring">
+                  <img src="favicon.svg" alt="Kishor Kumar Paroi Monogram" width="58" height="58" class="hero-logo-img">
+                </div>
+                <div class="hero-title-block">
+                  <div class="hero-kicker-row">
+                    <span class="hero-domain-chip">kishor.tech</span>
+                    <a href="https://aisoln.biz" target="_blank" rel="noopener" class="hero-domain-chip hero-chip-emerald">Founder @ aisoln.biz &amp; KoomAI ↗</a>
+                    <a href="https://certificate.kishor.tech" target="_blank" rel="noopener" class="hero-domain-chip hero-chip-amber">34 Certs &bull; 1,172.5h ↗</a>
+                  </div>
+                  <h1 class="hero-main-title">KISHOR KUMAR PAROI</h1>
+                  <p class="hero-main-sub">Principal AI Systems Architect &bull; Agentic Mesh, H100 LLMOps &amp; Medallion Lakehouses</p>
+                </div>
+              </div>
+
               <div class="bio-dossier">
                 <div class="bio-kicker-bar">
                   <span class="bio-kicker-dot"></span>
@@ -390,12 +418,18 @@
                   <div class="bio-cred-row">
                     <span class="bio-cred-label">🛡️ VERIFIED CREDENTIALS:</span>
                     <div class="bio-cred-buttons">
+                      <a href="https://certificate.kishor.tech" target="_blank" rel="noopener" class="bio-cred-btn bio-cred-ats">
+                        🎓 <strong>34 Verified Certificates (1,172.5h)</strong> ↗
+                      </a>
                       <a href="resume.pdf?v=20261111-2" target="_blank" rel="noopener" class="bio-cred-btn bio-cred-pdf">
                         📄 <strong>1-Page Visual Resume (PDF)</strong> ↗
                       </a>
                       <a href="resume_single_column.pdf?v=20261111-2" target="_blank" rel="noopener" class="bio-cred-btn bio-cred-ats">
                         📑 <strong>2-Page ATS Technical Resume (PDF)</strong> ↗
                       </a>
+                      <button type="button" data-open-nexus="" class="bio-cred-btn bio-cred-ats" style="cursor:pointer;">
+                        🤖 <strong>Ask Nexus AI Visitor Bot</strong>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -403,6 +437,12 @@
               <!-- Live Digital Ecosystem Navigation -->
               <div class="ecosystem-banner">
                 <span class="ecosystem-label">Digital Ecosystem:</span>
+                <a href="https://certificate.kishor.tech" target="_blank" rel="noopener" class="eco-tag eco-tag-sync">
+                  <span class="eco-dot eco-dot-sync"></span>🎓 <strong>34 Certificates Vault</strong> &bull; certificate.kishor.tech ↗
+                </a>
+                <a href="https://aisoln.biz" target="_blank" rel="noopener" class="eco-tag eco-tag-sync">
+                  <span class="eco-dot eco-dot-sync"></span>🚀 <strong>Omnichannel AI (aisoln.biz)</strong> &bull; Founding AI Architect ↗
+                </a>
                 <a href="https://ai-voice-receptionist.kishor.tech" target="_blank" rel="noopener" class="eco-tag eco-tag-sync">
                   <span class="eco-dot eco-dot-sync"></span>📞 <strong>AI Voice Receptionist</strong> &bull; ai-voice-receptionist.kishor.tech ↗
                 </a>
@@ -475,8 +515,8 @@ vapi.start({ squadId: 'receptionist-squad-v2' });<br>
                 </div>
                 <div class="media-body">
                   <p>
-                    <strong><a href="https://ai-voice-receptionist.kishor.tech/" target="_blank" rel="noopener">Omnichannel AI Solutions — Live AI Voice &amp; Chat Receptionist SaaS</a></strong>
-                    &bull; <em>Founder &amp; Principal AI Architect</em>
+                    <strong><a href="https://aisoln.biz/" target="_blank" rel="noopener">Omnichannel AI Solutions (aisoln.biz)</a> — <a href="https://ai-voice-receptionist.kishor.tech/" target="_blank" rel="noopener">Live AI Voice &amp; Chat Receptionist SaaS</a></strong>
+                    &bull; <em>Founder &amp; Founding AI Systems Architect</em>
                     <br>
                     Founded and engineered an enterprise-grade multi-tenant conversational AI receptionist SaaS automating front-desk customer intake and reservations across 6 high-demand commercial verticals (Luxury Salons, Dental &amp; Medical Clinics, Law Firms, Real Estate Agencies, Automotive Care, and High-Volume Booking Operations). The platform handles inbound phone calls, website live chat, and 8+ social messaging channels with sub-500ms glass-to-glass turnaround, zero double-booking guarantees, and two-way Google Calendar v3 synchronization.
                   </p>
@@ -1792,40 +1832,137 @@ const stats = await peer.getStats();<br>
                 </p>
               </div>
 
-              <!-- Specialized Certifications & Masterclasses (from Resume) -->
-              <div class="sub-section-title" style="margin-top: 1.8em; margin-bottom: 0.8em; font-variant: small-caps; font-size: 110%; font-weight: 600; color: var(--accent-burgundy);">
-                Certifications, Specializations &amp; System Design Courses
+              <!-- Specialized Certifications & Masterclasses (All 34 Audited at certificate.kishor.tech) -->
+              <div class="sub-section-title" style="margin-top: 1.8em; margin-bottom: 0.4em; font-variant: small-caps; font-size: 112%; font-weight: 700; color: var(--accent-burgundy);">
+                Verified Certifications (34 Audited Credentials &bull; 1,172.5 Hours)
+              </div>
+
+              <div class="cert-vault-hero">
+                <div>
+                  <h4 class="cert-vault-title">🎓 Full Credential Repository &amp; PDF Archive Live on certificate.kishor.tech</h4>
+                  <p class="cert-vault-sub">Search all 34 verified certificates with original inline PDFs &amp; upstream Udemy verification links.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="https://certificate.kishor.tech/?category=TOP10" target="_blank" rel="noopener" class="cert-vault-cta">★ Open All 34 Certificates Vault ↗</a>
+                </div>
               </div>
 
               <div class="course-grid">
                 <div class="course-card">
-                  <h4>Deep Learning Specialization</h4>
-                  <div class="course-issuer">DeepLearning.AI &amp; Stanford &bull; Andrew Ng</div>
-                  <p>Neural Networks, Backpropagation calculus, Hyperparameter Tuning, Regularization (Dropout, BatchNorm), Convolutional Neural Networks (CNNs), Sequence Models, Attention Mechanisms, and Transformers.</p>
+                  <h4>1. AI FDE: Forward Deployed Engineer &amp; Agentic AI Architect</h4>
+                  <div class="course-issuer">Udemy &bull; Ed Donner &bull; 21.5 Hours &bull; Nov 25, 2026</div>
+                  <p>Production forward-deployed AI architecture, enterprise client evals, multi-agent systems, and reliable shipping under strict latency/cost budgets.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-43d06745</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=ai-fde" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-43d06745-1f01-4459-8c70-a40fbe32da9a" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
                 </div>
 
                 <div class="course-card">
-                  <h4>Machine Learning Specialization</h4>
-                  <div class="course-issuer">Stanford Online &amp; DeepLearning.AI &bull; Andrew Ng</div>
-                  <p>Supervised Learning (Linear/Logistic Regression, Decision Trees), Advanced Learning Algorithms, Neural Networks, Unsupervised Learning (K-Means, PCA, Anomaly Detection), Recommender Systems, and Reinforcement Learning.</p>
+                  <h4>2. AI Engineer Core Track: LLM Engineering, RAG, QLoRA &amp; Agents</h4>
+                  <div class="course-issuer">Udemy &bull; Ed Donner, Ligency &bull; 33.5 Hours &bull; Nov 25, 2026</div>
+                  <p>Transformer internals, production Hybrid RAG pipelines, QLoRA PEFT fine-tuning on frontier open weights, and autonomous multi-agent execution.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-dfe1d249</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=ai-engineer-core" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-dfe1d249-4eef-4eee-a46b-f5a41fa62f4d" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
                 </div>
 
                 <div class="course-card">
-                  <h4>Enterprise Production MLOps &amp; AI Systems</h4>
-                  <div class="course-issuer">Vivian Aranha, Mayank Agarwal &amp; Krish Naik</div>
-                  <p>End-to-End MLOps Pipelines (CampusX / Krish Naik), Enterprise AI Systems Architecture (Vivian Aranha), Agentic-AI &amp; n8n (Mayank Agarwal), Computer Vision (Sourangshu Paul), AI Data Analyst (Ansh Lamba), Automation &amp; FastMCP (Ed Donner).</p>
+                  <h4>3. Complete MCP Bootcamp: Build Next-Gen AI Agents with MCP</h4>
+                  <div class="course-issuer">Udemy &bull; KRISHAI Technologies, DS with Bappy &bull; 14.5 Hours &bull; Nov 25, 2026</div>
+                  <p>Model Context Protocol (FastMCP) tool sandboxing, stdio/SSE/Streamable HTTP transports, resource/prompt primitives, and enterprise MCP client bridges.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-52eafb0d</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=mcp" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-52eafb0d-5232-4424-83bf-142bb74209c7" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
                 </div>
 
                 <div class="course-card">
-                  <h4>Distributed Systems, Big Data &amp; AI Design</h4>
-                  <div class="course-issuer">Arpit Bhayani, Zach Wilson, Hussein Nasser &amp; ByteByteGo</div>
-                  <p>High-Throughput Distributed Systems &amp; System Design (Arpit Bhayani, Gaurav Sen, Hussein Nasser, ByteByteGo), Big Data Engineering &amp; Medallion Lakehouses (Mayank Agarwal, Zach Wilson), LLM Foundations (Karpathy, Aurimas), and 2000+ LeetCode/Codeforces algorithmic mastery.</p>
+                  <h4>4. AI Security Bootcamp: Guardrails, LLM Gateways &amp; Observability</h4>
+                  <div class="course-issuer">Udemy &bull; Krish Naik, Sudhanshu Gusain &bull; 82 Hours &bull; Nov 24, 2026</div>
+                  <p>Zero-trust LLM defense spanning prompt injection firewalls, NeMo Guardrails, gateway policy enforcement, PII redaction, and red-teaming harnesses.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-94de281b</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=ai-security" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-94de281b-bb9d-4a38-b244-c80d2d6b849b" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
                 </div>
 
                 <div class="course-card">
-                  <h4>Interactive 3D Engineering Platform (re:invent)</h4>
-                  <div class="course-issuer"><a href="https://3d.kishor.tech" target="_blank" rel="noopener">3d.kishor.tech</a> &bull; Live Platform &bull; GitHub: re-invent</div>
-                  <p>Architected high-performance 3D portfolio ecosystem with React 19.2, Rolldown Vite, and Tailwind CSS v4; choreographed GSAP 3.13 + ScrollTrigger 3D camera choreography, interactive Bento showcase grids, Supabase PostgreSQL real-time visitor counter with anti-tamper rate limiting, and sub-100ms Vercel Edge CDN delivery.</p>
+                  <h4>5. AI Engineer Production Track &amp; Agentic MCP (Ed Donner)</h4>
+                  <div class="course-issuer">Udemy &bull; Ed Donner, Ligency &bull; 39.5 Combined Hours &bull; Nov 25, 2026</div>
+                  <p>Cloud deployment of LLMs/agents across AWS Bedrock, GCP, Azure &amp; Terraform paired with CrewAI, AutoGen, LangGraph, and MCP tool servers.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-6ad5264d / UC-3fd40475</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=ai-production" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-6ad5264d-f7e6-4dd4-a979-ac15d67d1c52" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="course-card">
+                  <h4>6. Complete Agentic AI Bootcamp (LangGraph) &amp; LLMOps / AIOps</h4>
+                  <div class="course-issuer">Udemy &bull; Krish Naik, Sudhanshu Gusain &bull; 75.5 Combined Hours</div>
+                  <p>Cyclic state graphs, persistent checkpointing, HITL gates, plus 8 end-to-end LLMOps projects with automated CI/CD, trace observability, and evals.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-615b3c7d / UC-5eca5b89</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=agentic-ai" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-615b3c7d-9c53-4090-a9b7-f0ddaaa9c4f7" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="course-card">
+                  <h4>7. Big Data Engineering (GCP + Azure) &amp; Apache Iceberg Lakehouse</h4>
+                  <div class="course-issuer">Udemy &bull; Krish Naik, Mayank Aggarwal, Snowbrix &bull; 84 Combined Hours</div>
+                  <p>PySpark, Kafka, Airflow, BigQuery, Azure Databricks, and Apache Iceberg v2/v3 metadata specs, hidden partitioning, and ACID multi-engine writes.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-93b7fd6f / UC-33512d41</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=big-data-engineering" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-93b7fd6f-08a6-4c49-8914-0e6f2cd0659e" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="course-card">
+                  <h4>8. GCP Professional Cloud Architect &amp; AWS AI Practitioner (AIF-C01)</h4>
+                  <div class="course-issuer">Udemy &bull; Ranga Karanam, Stephane Maarek &bull; 43.5 Combined Hours</div>
+                  <p>Multi-region GKE/Cloud Run HA architectures paired with Amazon Bedrock, SageMaker JumpStart, AWS Knowledge Bases, and responsible AI security.</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-900276eb / UC-33e6edcc</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=gcp" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-900276eb-8b7f-4503-9e3c-70b12431cbfb" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="course-card">
+                  <h4>9. Database Engineering, Large-Scale Architecture &amp; Stanford ML/DL</h4>
+                  <div class="course-issuer">Hussein Nasser, Michael Pogrebinsky, Andrew Ng &bull; +20 More Verified Certs</div>
+                  <p>B-Tree/LSM storage internals, MVCC, High-Scale Systems, DeepLearning.AI (Stanford), LLD SOLID patterns, and Competitive Algorithms (<a href="https://certificate.kishor.tech" target="_blank" rel="noopener">See all 34 ↗</a>).</p>
+                  <div class="cert-meta-links">
+                    <span class="cert-id-badge">UC-bbd94a58 / UC-02456167</span>
+                    <span class="cert-card-actions">
+                      <a href="https://certificate.kishor.tech/?pdf=db" target="_blank" rel="noopener">PDF</a>
+                      <a href="https://ude.my/UC-bbd94a58-f30f-4e92-9b31-525762db0668" target="_blank" rel="noopener">Verify ↗</a>
+                    </span>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1901,6 +2038,10 @@ const stats = await peer.getStats();<br>
               <p>
                 Design inspired by <a href="https://nicholas.carlini.com/" target="_blank" rel="noopener">Nicholas Carlini</a>.
                 &bull; &copy; 2026 Kishor Kumar Paroi &bull;
+                <a href="https://certificate.kishor.tech" target="_blank" rel="noopener" style="font-weight: 600; color: #34d399;">🎓 34 Certificates ↗</a>
+                &bull;
+                <a href="https://aisoln.biz" target="_blank" rel="noopener" style="font-weight: 600; color: var(--accent-link);">🚀 aisoln.biz ↗</a>
+                &bull;
                 <a href="https://pptx.kishor.tech" target="_blank" rel="noopener" style="font-weight: 600;">💎 $10K Deck ↗</a>
                 &bull;
                 <a href="https://www.youtube.com/watch?v=mqX-2FW3o0Q" target="_blank" rel="noopener" style="font-weight: 600;">🎬 Watch $1.4M Reel</a>
@@ -2126,5 +2267,6 @@ const stats = await peer.getStats();<br>
         }, { passive: true });
       })();
     </script>
+    <script src="js/nexus-chat.js" defer></script>
   </body>
 </html>
