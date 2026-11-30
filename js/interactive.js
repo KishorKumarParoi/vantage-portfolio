@@ -446,19 +446,25 @@
     });
   })();
 
-  // 10. macOS Sequoia Light-Mode Interactive Terminal (zsh — kishor@architect)
+  // 10. macOS Sequoia Light-Mode Interactive Terminal (zsh — kishor@macbook-pro)
   (function initMacTerminal() {
     var out = document.getElementById('term-output');
     var form = document.getElementById('term-form');
     var input = document.getElementById('term-input');
+    var ghost = document.getElementById('term-ghost');
+    var tabHint = document.getElementById('term-tab-hint');
+    var shell = document.getElementById('term-input-shell');
+    var win = document.getElementById('mac-terminal-window');
     var chips = document.querySelectorAll('[data-term-cmd]');
     if (!out || !form || !input) return;
 
     var commands = {
       help: [
-        'Available commands:',
+        'Available commands (press Tab to autocomplete, ↑/↓ for history):',
+        '  neofetch    — Apple M4 Pro light-mode architect system card',
         '  whoami      — Executive summary & current ventures',
         '  ventures    — OmniChannel AI (aisoln.biz / omnivoice.chat) & KoomAI',
+        '  worlds      — Interactive portfolio worlds (macos, 3d, hacker, pptx)',
         '  governance  — AI/Data Governance, SLOs, Databricks Unity & CyberSecurity',
         '  xops        — DevOps, MLOps, BigData, DataOps, FinOps & AIOps stack',
         '  koom        — KoomAI Electron + Chrome MV3 + Next.js + AWS CloudFront stack',
@@ -467,6 +473,16 @@
         '  contact     — Email, GitHub, X/Twitter, LinkedIn & Calendly',
         '  chess       — Replay Grandmaster Chess Knight animation',
         '  clear       — Clear terminal screen'
+      ],
+      neofetch: [
+        '     kishor@macbook-pro.local',
+        '  ──────────────────────────────',
+        '  Role     : Principal AI Systems Architect, AI FDE & Founder',
+        '  Company  : OmniChannel AI Solutions Ltd (aisoln.biz)',
+        '  Products : omnivoice.chat (10 paid) · koom.kishor.tech (31 users, ~$500)',
+        '  Core     : Voice AI (<500ms) · Hybrid RAG · Databricks Unity · NeMo Guardrails',
+        '  SLO      : 99.99% K8s Availability · <35ms Semantic Cache · 34–68% FinOps Savings',
+        '  Algo     : ICPC Regionalist · Codeforces Blue (232) · Meta Hacker Cup R3'
       ],
       whoami: [
         'Kishor Kumar Paroi — Principal AI Systems Architect, AI FDE & Founder',
@@ -481,6 +497,14 @@
         '2. KoomAI (https://koom.kishor.tech)',
         '   31 active users | ~$500 earned | 1,000+ video minutes',
         '   Stack: Electron.js + Chrome MV3 Extension + Next.js + AWS CI/CD + CloudFront CDN'
+      ],
+      worlds: [
+        'Interactive Portfolio Worlds:',
+        '• macOS Desktop OS   : https://macos.kishor.tech',
+        '• 3D Interactive     : https://3d.kishor.tech',
+        '• Hacker Terminal    : https://hacker.kishor.tech',
+        '• Executive PPTX     : https://pptx.kishor.tech',
+        '• 34+ Certificates   : https://certificate.kishor.tech'
       ],
       koom: [
         'KoomAI Architecture (https://koom.kishor.tech):',
@@ -518,39 +542,119 @@
       ]
     };
 
-    function appendLine(text, cls) {
-      var div = document.createElement('div');
-      div.className = 'term-line' + (cls ? ' ' + cls : '');
-      div.textContent = text;
-      out.appendChild(div);
+    var cmdNames = Object.keys(commands).concat(['resume', 'chess', 'clear']);
+    var history = ['whoami'];
+    var histIdx = history.length;
+    var currentMatch = '';
+
+    function syncGhost() {
+      var val = input.value;
+      var lower = val.trim().toLowerCase();
+      currentMatch = '';
+      if (lower && val === lower) {
+        for (var i = 0; i < cmdNames.length; i++) {
+          if (cmdNames[i].indexOf(lower) === 0 && cmdNames[i] !== lower) {
+            currentMatch = cmdNames[i];
+            break;
+          }
+        }
+      }
+      if (ghost) ghost.textContent = currentMatch ? currentMatch : '';
+      if (tabHint) tabHint.classList.toggle('is-visible', Boolean(currentMatch));
+    }
+
+    input.addEventListener('focus', function () {
+      if (win) win.classList.add('is-focused');
+      if (shell) shell.classList.add('is-active');
+    });
+
+    input.addEventListener('blur', function () {
+      if (win) win.classList.remove('is-focused');
+      if (shell) shell.classList.remove('is-active');
+    });
+
+    input.addEventListener('input', syncGhost);
+
+    input.addEventListener('keydown', function (e) {
+      if ((e.key === 'Tab' || e.key === 'ArrowRight') && currentMatch) {
+        if (e.key === 'Tab' || input.selectionStart === input.value.length) {
+          e.preventDefault();
+          input.value = currentMatch;
+          syncGhost();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (histIdx > 0) {
+          histIdx--;
+          input.value = history[histIdx] || '';
+          syncGhost();
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (histIdx < history.length - 1) {
+          histIdx++;
+          input.value = history[histIdx] || '';
+        } else {
+          histIdx = history.length;
+          input.value = '';
+        }
+        syncGhost();
+      }
+    });
+
+    out.addEventListener('click', function () {
+      if (!window.getSelection || !window.getSelection().toString()) {
+        input.focus();
+      }
+    });
+
+    function appendLines(lines, cls) {
+      var created = [];
+      lines.forEach(function (text) {
+        var div = document.createElement('div');
+        div.className = 'term-line' + (cls ? ' ' + cls : '');
+        div.textContent = text;
+        out.appendChild(div);
+        created.push(div);
+      });
       out.scrollTop = out.scrollHeight;
+      if (!reducedMotion && window.gsap && created.length) {
+        window.gsap.fromTo(
+          created,
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.24, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
     }
 
     function runCommand(raw) {
       var cmd = (raw || '').trim().toLowerCase();
       if (!cmd) return;
-      appendLine('kishor@architect ~ % ' + raw, 'term-prompt-echo');
+      history.push(cmd);
+      histIdx = history.length;
+
+      appendLines(['kishor@macbook-pro ~/systems git:(main) ❯ ' + raw], 'term-prompt-echo');
 
       if (cmd === 'clear') {
         out.innerHTML = '';
         return;
       }
       if (cmd === 'resume') {
-        appendLine('Opening /resume.pdf in a new tab...', 'term-ok');
+        appendLines(['✓ Opening /resume.pdf in a new tab...'], 'term-ok');
         window.open('/resume.pdf', '_blank', 'noopener');
         return;
       }
       if (cmd === 'chess') {
-        appendLine('Launching Grandmaster Chess Knight tactic...', 'term-ok');
+        appendLines(['♞ Launching Grandmaster Chess Knight tactic...'], 'term-ok');
         playChessOpening(true);
         return;
       }
 
       var reply = commands[cmd];
       if (reply) {
-        reply.forEach(function (line) { appendLine(line, 'term-res'); });
+        appendLines(reply, cmd === 'neofetch' ? 'term-accent' : 'term-res');
       } else {
-        appendLine('zsh: command not found: ' + cmd + ' (type "help" to list commands)', 'term-warn');
+        appendLines(['zsh: command not found: ' + cmd + ' (type "help" or press Tab to autocomplete)'], 'term-warn');
       }
     }
 
@@ -558,11 +662,15 @@
       e.preventDefault();
       var val = input.value;
       input.value = '';
+      syncGhost();
       runCommand(val);
     });
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
+        if (!reducedMotion && window.gsap) {
+          window.gsap.fromTo(chip, { scale: 0.92 }, { scale: 1, duration: 0.28, ease: 'back.out(2.2)', clearProps: 'transform' });
+        }
         runCommand(chip.getAttribute('data-term-cmd'));
       });
     });
@@ -657,5 +765,96 @@
         handleAsk(p.getAttribute('data-chat-q'));
       });
     });
+  })();
+
+  // 12. Lightweight Apple MacBook Light-Mode GSAP + ScrollTrigger Choreography
+  (function initAppleGsapMotion() {
+    if (reducedMotion || typeof window.gsap === 'undefined') return;
+    var gsap = window.gsap;
+    var hasST = typeof window.ScrollTrigger !== 'undefined';
+    if (hasST) gsap.registerPlugin(window.ScrollTrigger);
+
+    // A. Crisp Apple-style Hero Entrance Cascade (non-blocking, clearProps preserves hover/flip)
+    var heroTargets = document.querySelectorAll('.hero-eyebrow, .hero-title, .hero-lead, .worlds-quick-strip, .hero-card');
+    if (heroTargets.length) {
+      gsap.from(heroTargets, {
+        y: 16,
+        opacity: 0,
+        duration: 0.62,
+        stagger: 0.075,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+    }
+
+    // B. Gentle Scroll-Scrubbed Parallax on Luminous Light-Mode Orbs & Blueprint Arcs
+    if (hasST) {
+      var parallaxMap = [
+        { sel: '.orb-lilac', y: -42, x: 18 },
+        { sel: '.orb-mint', y: 36, x: -20 },
+        { sel: '.orb-sky', y: -28, x: -14 },
+        { sel: '.orb-champagne', y: 30, x: 16 },
+        { sel: '.hero-blueprint-arcs', y: -24, x: 0 }
+      ];
+      parallaxMap.forEach(function (item) {
+        var el = document.querySelector(item.sel);
+        if (!el) return;
+        gsap.to(el, {
+          y: item.y,
+          x: item.x,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#overview',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.2
+          }
+        });
+      });
+
+      // C. Lightweight ScrollTrigger Batch Stagger for Cards & Terminal Window
+      var batchSelectors = '.gov-metric-card, .exp-card, .flashcard, .hire-card, .eco-card, .mac-terminal';
+      var batchEls = document.querySelectorAll(batchSelectors);
+      if (batchEls.length) {
+        window.ScrollTrigger.batch(batchEls, {
+          start: 'top 90%',
+          once: true,
+          onEnter: function (batch) {
+            gsap.fromTo(
+              batch,
+              { y: 18, opacity: 0.01 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.52,
+                stagger: 0.055,
+                ease: 'power3.out',
+                overwrite: 'auto',
+                clearProps: 'transform,opacity'
+              }
+            );
+          }
+        });
+      }
+    }
+
+    // D. Tactile Apple Magnetic Spring on World Pills & Terminal Run CTA (desktop fine pointer only)
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.world-pill, .btn-term-run').forEach(function (el) {
+        var xTo = gsap.quickTo(el, 'x', { duration: 0.28, ease: 'power3.out' });
+        var yTo = gsap.quickTo(el, 'y', { duration: 0.28, ease: 'power3.out' });
+        el.addEventListener('mousemove', function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
+          var dy = ((e.clientY - r.top) / r.height - 0.5) * 5;
+          xTo(dx);
+          yTo(dy);
+        }, { passive: true });
+        el.addEventListener('mouseleave', function () {
+          xTo(0);
+          yTo(0);
+        });
+      });
+    }
   })();
 })();

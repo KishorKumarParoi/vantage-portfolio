@@ -2399,49 +2399,160 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Light-Mode macOS Sequoia Interactive Portfolio Terminal
+   Light-Mode macOS Sequoia Interactive Portfolio Terminal (Apple MacBook Glass)
    ========================================================================== */
-.mac-terminal {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  background-color: #fffef9;
-  border: 1px solid var(--border-strong);
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mac-terminal {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 18px;
+  box-shadow:
+    0 24px 56px -26px rgba(15, 23, 42, 0.14),
+    0 4px 14px -4px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.mac-terminal.is-focused {
+  border-color: rgba(124, 58, 237, 0.34);
+  box-shadow:
+    0 28px 64px -24px rgba(124, 58, 237, 0.18),
+    0 0 0 4px rgba(196, 181, 253, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.mac-terminal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mac-terminal.is-focused::after {
+  transform: translateX(115%);
 }
 
 .mac-term-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.68rem 1rem;
-  background-color: var(--surface-warm);
-  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
+  padding: 0.72rem 1.05rem;
+  background: linear-gradient(180deg, #f7f7fa 0%, #f1f2f6 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
 }
 
 .mac-dots {
   display: inline-flex;
-  gap: 0.42rem;
+  align-items: center;
+  gap: 0.48rem;
 }
 
 .mac-dot {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 0.5px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.mac-dot i {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.65);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mac-dots:hover .mac-dot i {
+  opacity: 1;
+}
+
+.mac-dot:hover {
+  transform: scale(1.12);
 }
 
 .dot-close { background-color: #ff5f57; }
 .dot-min   { background-color: #febc2e; }
 .dot-max   { background-color: #28c840; }
 
+.mac-term-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .mac-term-title {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.76rem;
-  color: var(--muted-foreground);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.mac-term-pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.54rem;
+  border-radius: var(--radius-pill);
+  background-color: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #065f46;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  animation: macLivePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes macLivePulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); opacity: 1; }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.08); opacity: 0.8; }
 }
 
 .mac-full-link {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 600;
   color: var(--lilac-text);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .mac-full-link:hover {
@@ -2451,83 +2562,237 @@ button:focus-visible {
 .mac-cmd-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
-  padding: 0.65rem 1rem;
-  background-color: var(--surface-tint);
-  border-bottom: 1px solid var(--border);
+  gap: 0.4rem;
+  padding: 0.68rem 1.05rem;
+  background-color: #f8f9fc;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
 }
 
 .term-chip {
   appearance: none;
-  background-color: var(--card);
-  border: 1px solid var(--border);
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: var(--radius-pill);
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+  font-weight: 500;
   color: var(--foreground);
-  padding: 0.22rem 0.62rem;
+  padding: 0.24rem 0.66rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .term-chip:hover {
-  background-color: var(--wispr-lilac);
-  border-color: var(--foreground);
+  background-color: #f3ecff;
+  border-color: rgba(124, 58, 237, 0.4);
+  color: #5b21b6;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(124, 58, 237, 0.35);
+}
+
+.term-chip:active {
+  transform: translateY(0) scale(0.96);
 }
 
 .mac-term-body {
-  padding: 1rem 1.15rem;
-  max-height: 255px;
+  padding: 1.05rem 1.2rem;
+  max-height: 270px;
   overflow-y: auto;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.81rem;
-  line-height: 1.62;
-  background-color: #fffef9;
+  line-height: 1.66;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcff 100%);
+  cursor: text;
 }
 
 .term-line {
-  margin-bottom: 0.18rem;
+  margin-bottom: 0.2rem;
   word-break: break-word;
 }
 
 .term-muted { color: var(--subtle-foreground); }
-.term-prompt-echo { color: #5b21b6; font-weight: 500; margin-top: 0.45rem; }
+.term-prompt-echo { color: #5b21b6; font-weight: 600; margin-top: 0.5rem; }
 .term-res { color: var(--foreground); }
-.term-ok { color: var(--mint-text); font-weight: 500; }
+.term-ok { color: #047857; font-weight: 600; }
 .term-warn { color: #b45309; }
+.term-accent { color: #2563eb; font-weight: 500; }
 
 .mac-term-form {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.65rem 1rem;
-  border-top: 1px solid var(--border);
-  background-color: var(--surface-tint);
+  padding: 0.72rem 1rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: linear-gradient(180deg, #f8f9fc 0%, #f3f5fa 100%);
 }
 
-.term-prompt-label {
+.mac-prompt-chain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #5b21b6;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.prompt-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.52rem;
+  border-radius: 7px;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
-.term-input {
+.seg-user {
+  background-color: #efe9ff;
+  color: #5b21b6;
+  border: 1px solid rgba(124, 58, 237, 0.22);
+}
+
+.seg-dir {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid rgba(14, 165, 233, 0.22);
+}
+
+.seg-git {
+  background-color: #dcfce7;
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.prompt-chevron {
+  color: #7c3aed;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-left: 0.14rem;
+  animation: macChevronBlink 1.15s steps(2, start) infinite;
+}
+
+@keyframes macChevronBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.term-input-shell {
+  position: relative;
   flex: 1;
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  color: var(--foreground);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.term-input-shell.is-active {
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow:
+    0 0 0 3px rgba(167, 139, 250, 0.24),
+    0 0 18px -4px rgba(59, 130, 246, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.term-ghost {
+  position: absolute;
+  inset: 0;
+  padding: 0.5rem 3.8rem 0.5rem 0.78rem;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.82rem;
-  padding: 0.42rem 0.68rem;
-  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: rgba(100, 116, 139, 0.45);
+  pointer-events: none;
+  white-space: pre;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.term-input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  caret-color: #7c3aed;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  padding: 0.5rem 3.8rem 0.5rem 0.78rem;
+  border-radius: 11px;
 }
 
 .term-input:focus {
   outline: none;
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.term-tab-hint {
+  position: absolute;
+  right: 0.48rem;
+  z-index: 3;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: #6d28d9;
+  background-color: #f3ecff;
+  border: 1px solid rgba(124, 58, 237, 0.24);
+  border-radius: 6px;
+  padding: 0.12rem 0.42rem;
+  opacity: 0;
+  transform: translateY(2px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.term-tab-hint.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-term-run {
+  appearance: none;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  background: linear-gradient(135deg, #f5f0ff 0%, #e0f2fe 100%);
+  color: #4c1d95;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 0.5rem 0.92rem;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px -2px rgba(124, 58, 237, 0.18);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-term-run:hover {
+  transform: translateY(-1px);
+  border-color: rgba(124, 58, 237, 0.5);
+  box-shadow: 0 8px 18px -8px rgba(124, 58, 237, 0.35);
+}
+
+.btn-term-run:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 720px) {
+  .mac-term-form {
+    flex-wrap: wrap;
+  }
+  .seg-dir, .seg-git {
+    display: none;
+  }
+}
+
+/* Apple MacBook-style Specular Card Micro-Polish */
+.shadcn-card {
+  will-change: transform;
 }
 
 /* ==========================================================================

@@ -26,9 +26,10 @@
   <link rel="dns-prefetch" href="https://omnivoice.chat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preload" as="image" href="/kishor.jpg" fetchpriority="high" />
-  <link rel="preload" as="style" href="/style.css?v=luminous-worlds-2026" />
-  <link rel="preload" as="script" href="/js/interactive.js?v=luminous-worlds-2026" />
+  <link rel="preload" as="style" href="/style.css?v=apple-gsap-term-2026" />
+  <link rel="preload" as="script" href="/js/interactive.js?v=apple-gsap-term-2026" />
   <link rel="prefetch" href="/resume.pdf?v=faang-ats-2026" />
   <link rel="prefetch" href="/resume_single_column.pdf?v=faang-ats-2026" />
 
@@ -36,8 +37,10 @@
     href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/style.css?v=luminous-worlds-2026" />
-  <script src="/js/interactive.js?v=luminous-worlds-2026" defer></script>
+  <link rel="stylesheet" href="/style.css?v=apple-gsap-term-2026" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/js/interactive.js?v=apple-gsap-term-2026" defer></script>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -1120,23 +1123,28 @@
         </p>
       </div>
 
-      <div class="mac-terminal shadcn-card reveal">
+      <div class="mac-terminal mac-apple-glass shadcn-card reveal" id="mac-terminal-window">
         <div class="mac-term-bar">
           <div class="mac-dots" aria-hidden="true">
-            <span class="mac-dot dot-close"></span>
-            <span class="mac-dot dot-min"></span>
-            <span class="mac-dot dot-max"></span>
+            <span class="mac-dot dot-close" title="Close"><i>&times;</i></span>
+            <span class="mac-dot dot-min" title="Minimize"><i>&minus;</i></span>
+            <span class="mac-dot dot-max" title="Expand"><i>+</i></span>
           </div>
-          <span class="mac-term-title">kishor@architect &mdash; zsh (light)</span>
+          <div class="mac-term-center">
+            <span class="mac-term-title">kishor@macbook-pro &mdash; ~/systems</span>
+            <span class="mac-term-pill-live"><span class="live-dot"></span>zsh 5.9 &middot; 99.99% SLO</span>
+          </div>
           <a href="https://macos.kishor.tech/" target="_blank" rel="noopener" class="mac-full-link">Open Full macOS OS &#8599;</a>
         </div>
 
         <div class="mac-cmd-chips" role="group" aria-label="Quick terminal commands">
+          <button type="button" class="term-chip" data-term-cmd="neofetch">neofetch</button>
           <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
           <button type="button" class="term-chip" data-term-cmd="ventures">ventures</button>
           <button type="button" class="term-chip" data-term-cmd="koom">koom</button>
           <button type="button" class="term-chip" data-term-cmd="governance">governance</button>
           <button type="button" class="term-chip" data-term-cmd="xops">xops</button>
+          <button type="button" class="term-chip" data-term-cmd="worlds">worlds</button>
           <button type="button" class="term-chip" data-term-cmd="icpc">icpc</button>
           <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
           <button type="button" class="term-chip" data-term-cmd="chess">chess</button>
@@ -1145,8 +1153,8 @@
         </div>
 
         <div class="mac-term-body" id="term-output" role="log" aria-live="polite">
-          <div class="term-line term-muted">Last login: Tue Dec 1 2026 on ttys001 &middot; Type "help" or click any command chip above.</div>
-          <div class="term-line term-prompt-echo">kishor@architect ~ % whoami</div>
+          <div class="term-line term-muted">Last login: Tue Dec 1 2026 on ttys001 &middot; macOS Sequoia (Light) &middot; Press Tab to autocomplete, &uarr;/&darr; for history.</div>
+          <div class="term-line term-prompt-echo">kishor@macbook-pro ~/systems git:(main) &#10095; whoami</div>
           <div class="term-line term-res">Kishor Kumar Paroi &mdash; Principal AI Systems Architect, AI FDE &amp; Founder</div>
           <div class="term-line term-res">&bull; Founder @ OmniChannel AI Solutions Ltd (aisoln.biz | omnivoice.chat &mdash; 10 paid users)</div>
           <div class="term-line term-res">&bull; Founder @ KoomAI (Electron.js + Chrome MV3 + Next.js + AWS CloudFront &mdash; 31 users, ~$500)</div>
@@ -1154,15 +1162,26 @@
         </div>
 
         <form class="mac-term-form" id="term-form" autocomplete="off">
-          <label for="term-input" class="term-prompt-label">kishor@architect ~ %</label>
-          <input
-            type="text"
-            id="term-input"
-            class="term-input"
-            placeholder="Type help, governance, koom, xops, contact..."
-            spellcheck="false"
-          />
-          <button type="submit" class="btn btn-shadcn-outline btn-sm">Run</button>
+          <div class="mac-prompt-chain" aria-hidden="true">
+            <span class="prompt-seg seg-user">&#63743; kishor</span>
+            <span class="prompt-seg seg-dir">~/systems</span>
+            <span class="prompt-seg seg-git">main &#10003;</span>
+            <span class="prompt-chevron">&#10095;</span>
+          </div>
+          <label for="term-input" class="sr-only">Terminal command input</label>
+          <div class="term-input-shell" id="term-input-shell">
+            <div class="term-ghost" id="term-ghost" aria-hidden="true"></div>
+            <input
+              type="text"
+              id="term-input"
+              class="term-input"
+              placeholder="Type neofetch, governance, worlds, koom, xops..."
+              spellcheck="false"
+            />
+            <span class="term-caret-beacon" aria-hidden="true"></span>
+            <kbd class="term-tab-hint" id="term-tab-hint" title="Press Tab to autocomplete">Tab &#8677;</kbd>
+          </div>
+          <button type="submit" class="btn-term-run">Run &#8629;</button>
         </form>
       </div>
     </section>
