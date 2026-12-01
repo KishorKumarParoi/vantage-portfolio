@@ -182,7 +182,7 @@
     }
 
     // Color-Morphing Gliding Navbar Pill
-    var sections = ['overview', 'governance', 'experience', 'systems', 'terminal-lab', 'reviews', 'hire', 'certifications', 'ecosystem'];
+    var sections = ['cinematic-intro', 'overview', 'governance', 'experience', 'systems', 'terminal-lab', 'reviews', 'hire', 'certifications', 'ecosystem'];
     var navSegment = document.getElementById('nav-segment');
     var navGlide = document.getElementById('nav-glide-pill');
     var navLinks = document.querySelectorAll('.nav-item[data-nav]');
@@ -856,5 +856,132 @@
         });
       });
     }
+  })();
+
+  // 13. Twig-Inspired 6-Scene Warm Silk-Linen Portfolio Intro Engine (Scroll-Aware Auto-Pause)
+  (function initPortfolioCinematicIntro() {
+    var frame = document.getElementById('kkp-film-frame');
+    if (!frame) return;
+    var scenes = Array.prototype.slice.call(frame.querySelectorAll('.kkp-scene'));
+    var dots = Array.prototype.slice.call(frame.querySelectorAll('.kkp-fc-dot'));
+    var playBtn = document.getElementById('kkp-fc-play');
+    var replayBtn = document.getElementById('kkp-fc-replay');
+    var cinemaTopBtn = document.getElementById('kkp-cinema-toggle');
+    var cinemaBarBtn = document.getElementById('kkp-fc-cinema');
+    var typedEl = document.getElementById('kkp-s1-typed');
+    var toastEl = document.getElementById('kkp-s1-toast');
+
+    if (!scenes.length) return;
+    var current = 0;
+    var playing = !reducedMotion;
+    var inView = true;
+    var timer = null;
+    var typeTimer = null;
+    var durations = [5200, 4800, 4400, 3500, 4800, 5400];
+
+    function runScene1Typing() {
+      if (!typedEl) return;
+      clearInterval(typeTimer);
+      var full = 'ship production voice ai, governed rag & 99.99% cloud systems.';
+      if (reducedMotion) {
+        typedEl.textContent = full;
+        if (toastEl) toastEl.style.opacity = '1';
+        return;
+      }
+      var i = 0;
+      typedEl.textContent = '';
+      if (toastEl) toastEl.style.opacity = '0';
+      typeTimer = setInterval(function () {
+        i++;
+        typedEl.textContent = full.slice(0, i);
+        if (i >= full.length) {
+          clearInterval(typeTimer);
+          if (toastEl) toastEl.style.opacity = '1';
+        }
+      }, 38);
+    }
+
+    function animateScene(idx) {
+      var el = scenes[idx];
+      if (!el) return;
+      if (idx === 0) runScene1Typing();
+      if (idx === 2) {
+        var pills = el.querySelectorAll('.kkp-chore-pill');
+        pills.forEach(function (p, n) {
+          p.classList.remove('is-struck');
+          setTimeout(function () { p.classList.add('is-struck'); }, reducedMotion ? 0 : 280 + n * 210);
+        });
+      }
+      if (!reducedMotion && window.gsap) {
+        window.gsap.fromTo(
+          el.children,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    function scheduleNext() {
+      clearTimeout(timer);
+      if (playing && inView) {
+        timer = setTimeout(function () { showScene(current + 1); }, durations[current] || 4600);
+      }
+    }
+
+    function showScene(idx) {
+      clearTimeout(timer);
+      current = (idx + scenes.length) % scenes.length;
+      scenes.forEach(function (s, i) { s.classList.toggle('is-active', i === current); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-cur', i === current); });
+      animateScene(current);
+      scheduleNext();
+    }
+
+    if (playBtn) {
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+      playBtn.addEventListener('click', function () {
+        playing = !playing;
+        playBtn.textContent = playing ? 'Pause' : 'Play';
+        if (playing) scheduleNext();
+        else clearTimeout(timer);
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        playing = true;
+        if (playBtn) playBtn.textContent = 'Pause';
+        showScene(0);
+      });
+    }
+
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () {
+        showScene(Number(d.getAttribute('data-kkp-jump')) || 0);
+      });
+    });
+
+    function toggleCinema() {
+      document.body.classList.toggle('kkp-is-cinema');
+      var on = document.body.classList.contains('kkp-is-cinema');
+      if (cinemaBarBtn) cinemaBarBtn.textContent = on ? 'Exit Cinema' : 'Cinema';
+    }
+
+    if (cinemaTopBtn) cinemaTopBtn.addEventListener('click', toggleCinema);
+    if (cinemaBarBtn) cinemaBarBtn.addEventListener('click', toggleCinema);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('kkp-is-cinema')) toggleCinema();
+    });
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        inView = entries[0] && entries[0].isIntersecting;
+        if (inView && playing) scheduleNext();
+        else clearTimeout(timer);
+      }, { threshold: 0.15 });
+      obs.observe(frame);
+    }
+
+    showScene(0);
   })();
 })();
